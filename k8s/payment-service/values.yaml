@@ -1,0 +1,24 @@
+replicaCount: 1
+
+image:
+  repository: payment-service
+  tag: local
+  pullPolicy: IfNotPresent
+
+nameOverride: ""
+fullnameOverride: ""
+
+podAnnotations: {}
+podLabels: {}
+
+containerPort: 8080
+
+env:
+  OTEL_EXPORTER_OTLP_ENDPOINT: alloy:4317
+  OTEL_SERVICE_NAME: payment-service
+
+service:
+  type: ClusterIP
+  port: 8080
+
+resources: {}

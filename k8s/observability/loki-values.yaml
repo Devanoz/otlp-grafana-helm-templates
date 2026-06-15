@@ -1,0 +1,65 @@
+
+deploymentMode: SingleBinary
+
+memberlist:
+  service:
+    publishNotReadyAddresses: true
+
+loki:
+  auth_enabled: false
+  commonConfig:
+    path_prefix: /tmp/loki
+    replication_factor: 1
+  schemaConfig:
+    configs:
+      - from: "2024-04-01"
+        store: tsdb
+        object_store: filesystem
+        schema: v13
+        index:
+          prefix: loki_index_
+          period: 24h
+  storage:
+    type: filesystem
+    filesystem:
+      chunks_directory: /tmp/loki/chunks
+      rules_directory: /tmp/loki/rules
+  ruler:
+    wal:
+      dir: /tmp/loki/ruler-wal
+  storage_config:
+    bloom_shipper:
+      working_directory: /tmp/loki/bloomshipper
+  structuredConfig:
+    limits_config:
+      allow_structured_metadata: true
+    ruler:
+      wal:
+        dir: /tmp/loki/ruler-wal
+
+singleBinary:
+  replicas: 1
+  persistence:
+    enabled: false
+
+read:
+  replicas: 0
+write:
+  replicas: 0
+backend:
+  replicas: 0
+
+gateway:
+  enabled: false
+
+lokiCanary:
+  enabled: false
+
+test:
+  enabled: false
+
+chunksCache:
+  enabled: false
+
+resultsCache:
+  enabled: false

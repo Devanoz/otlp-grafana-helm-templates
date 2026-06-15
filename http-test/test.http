@@ -1,0 +1,29 @@
+@orderServiceUrl = http://order-service.192.168.64.2.sslip.io
+@paymentServiceUrl = http://localhost:8081
+
+### Order service health check
+GET {{orderServiceUrl}}/health
+
+### Create order
+POST {{orderServiceUrl}}/orders
+Content-Type: application/json
+
+{
+  "customer_id": "cust_135123121212999",
+  "product_id": "prod_1",
+  "quantity": 10
+}
+
+### Payment service health check when running locally
+GET {{paymentServiceUrl}}/health
+
+### Create payment directly when running locally
+POST {{paymentServiceUrl}}/payments
+Content-Type: application/json
+
+{
+  "order_id": "ord_123",
+  "customer_id": "cust_135",
+  "product_id": "prod_1",
+  "quantity": 10
+}

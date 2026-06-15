@@ -1,0 +1,12 @@
+apiVersion: v2
+name: payment-service
+description: Helm chart for the payment service API
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+keywords:
+  - payment
+  - payment-service
+maintainers:
+  - name: Devano
+    email: devanozaidan@gmail.com

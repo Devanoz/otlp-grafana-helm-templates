@@ -1,0 +1,49 @@
+tempo:
+  metricsGenerator:
+    enabled: true
+    remoteWriteUrl: http://mimir-gateway/api/v1/push
+    processor:
+      local_blocks:
+        filter_server_spans: false
+        flush_to_storage: true
+      service_graphs: {}
+      span_metrics:
+        enable_target_info: true
+    registry:
+      collection_interval: 15s
+    storage:
+      path: /tmp/tempo/metrics
+    traces_storage:
+      path: /tmp/tempo/traces-generator
+  overrides:
+    defaults:
+      metrics_generator:
+        processors:
+          - local-blocks
+          - service-graphs
+          - span-metrics
+  storage:
+    trace:
+      backend: local
+      local:
+        path: /var/tempo/traces
+  receivers:
+    otlp:
+      protocols:
+        grpc:
+          endpoint: 0.0.0.0:4317
+        http:
+          endpoint: 0.0.0.0:4318
+
+persistence:
+  enabled: false
+
+service:
+  type: ClusterIP
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    memory: 512Mi
